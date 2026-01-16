@@ -42,8 +42,8 @@ def get_quote_by_id(quote_id: int):
     ).fetchone()
     conn.close()
     if not quote_row:
-        raise HTTPException(status_code=404, detail="Quote not found")
-    return quote_row
+        raise HTTPException(status_code=404, detail="找不到名言佳句")
+    return dict(quote_row)
 
 
 # --- API 端點 ---
@@ -51,7 +51,7 @@ def get_quote_by_id(quote_id: int):
 
 @app.get("/")
 def read_root():
-    return {"message": "Quotes API is running"}
+    return {"message": "名言佳句 API 正在執行中..."}
 
 
 @app.get("/quotes", response_model=list[PostResponse])
@@ -110,4 +110,4 @@ def delete_quote(quote_id: int):
     conn.execute("DELETE FROM quotes WHERE id = ?", (quote_id,))
     conn.commit()
     conn.close()
-    return {"message": "Quote deleted successfully"}
+    return {"message": "名言佳句已刪除"}

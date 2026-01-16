@@ -40,6 +40,12 @@ def run_in_thread(func, *args):
 
     threading.Thread(target=thread_task, daemon=True).start()
 
+def ui_clear_entries():
+    """清空輸入框 (新增成功後呼叫)"""
+    entry_author.delete(0, tk.END)
+    entry_text.delete("1.0", tk.END)
+    entry_tags.delete(0, tk.END)
+
 def api_refresh():
     update_status("正在讀取資料...", "blue")
     response = requests.get(API_URL)
@@ -52,6 +58,7 @@ def api_add(data_dict):
     response = requests.post(API_URL, json=data_dict)
     response.raise_for_status()
     form.after(0, on_refresh_click)
+    form.after(0, ui_clear_entries)  # 成功後才清空
     form.after(0, lambda: update_status("新增成功", "green"))
 
 def api_update(quote_id, data_dict):
@@ -123,9 +130,7 @@ def on_add_click():
         messagebox.showwarning("警告", "名言內容不可為空")
         return
     data = {"text": text_content, "author": entry_author.get(), "tags": entry_tags.get()}
-    entry_author.delete(0, tk.END)
-    entry_text.delete("1.0", tk.END)
-    entry_tags.delete(0, tk.END)
+    # 注意：這裡不先清空，而是等 api_add 成功後再回調 ui_clear_entries
     run_in_thread(api_add, data)
 
 def on_update_click():

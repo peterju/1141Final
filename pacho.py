@@ -4,8 +4,8 @@ import time
 from selenium import webdriver
 from selenium.webdriver.chrome.options import Options
 from selenium.webdriver.common.by import By
-# from selenium.webdriver.chrome.service import Service
-# from webdriver_manager.chrome import ChromeDriverManager
+from selenium.webdriver.chrome.service import Service
+from webdriver_manager.chrome import ChromeDriverManager
 
 # --- 資料庫設定 ---
 DB_NAME = "quotes.db"
@@ -47,9 +47,8 @@ def main():
     options.add_argument("--headless")
 
     print("啟動瀏覽器...")
-    # service = Service(ChromeDriverManager().install())
-    # driver = webdriver.Chrome(service=service, options=options)
-    browser = webdriver.Chrome(options=options)
+    service = Service(ChromeDriverManager().install())
+    browser = webdriver.Chrome(service=service, options=options)
     browser.get("http://quotes.toscrape.com/js/")
 
     # 爬取前 5 頁
